@@ -1,37 +1,29 @@
 "use client";
 
-import { FileText, Fuel, History, LogOut, MessageSquare } from "lucide-react";
+import { FileText, Fuel, History, LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { AppHeader } from "@/components/auth/app-header";
+import { CrispIdentify } from "@/components/CrispIdentify";
 import { PainelHistorico } from "@/components/historico/painel-historico";
 import { PainelAbastecimento } from "@/components/fleetfuel/painel-abastecimento";
-import {
-  PainelMensagens,
-  useSuporteResumo,
-} from "@/components/mensagens/painel-mensagens";
 import { PainelNotas } from "@/components/notas/painel-notas";
 import { useSession } from "@/components/providers/session-provider";
 import { Button } from "@/components/ui/button";
 
-type Aba = "abastecimento" | "historico" | "notas" | "mensagens";
+type Aba = "abastecimento" | "historico" | "notas";
 
 const ABAS: { id: Aba; label: string; icon: typeof Fuel }[] = [
   { id: "abastecimento", label: "Abastecimento", icon: Fuel },
   { id: "historico", label: "Histórico", icon: History },
   { id: "notas", label: "Notas Fiscais", icon: FileText },
-  { id: "mensagens", label: "Mensagens", icon: MessageSquare },
 ];
 
 export default function HomePage() {
   const router = useRouter();
   const { operador, hydrated, sair } = useSession();
   const [aba, setAba] = useState<Aba>("abastecimento");
-  const { resumo, recarregar: recarregarResumo } = useSuporteResumo(
-    operador?.postoId,
-  );
-  const naoLidas = resumo?.unreadCount ?? 0;
 
   useEffect(() => {
     if (hydrated && !operador) router.replace("/");
@@ -40,6 +32,11 @@ export default function HomePage() {
 
   return (
     <div className="flex min-h-svh flex-col bg-background">
+      <CrispIdentify
+        email={operador.usuario.includes("@") ? operador.usuario : undefined}
+        name={operador.nome}
+        postoId={operador.postoId}
+      />
       <AppHeader />
 
       <div className="flex items-center justify-between border-b border-border px-5 py-2.5">
@@ -70,37 +67,19 @@ export default function HomePage() {
             aria-current={aba === id ? "page" : undefined}
           >
             <Icon className="size-4" aria-hidden /> {label}
-            {id === "mensagens" && naoLidas > 0 ? (
-              <span className="ml-0.5 flex size-5 items-center justify-center rounded-full bg-brand text-[0.65rem] font-bold text-brand-foreground">
-                {naoLidas > 9 ? "9+" : naoLidas}
-              </span>
-            ) : null}
           </button>
         ))}
       </nav>
 
-      <main className="flex-1">
+      <main className="flex-1 pb-20">
         {aba === "abastecimento" ? (
           <PainelAbastecimento />
         ) : aba === "historico" ? (
           <PainelHistorico />
-        ) : aba === "notas" ? (
-          <PainelNotas />
-        ) : aba === "mensagens" ? (
-          <PainelMensagens onResumoChange={recarregarResumo} />
         ) : (
-          <EmBreve titulo={ABAS.find((a) => a.id === aba)?.label ?? ""} />
+          <PainelNotas />
         )}
       </main>
-    </div>
-  );
-}
-
-function EmBreve({ titulo }: { titulo: string }) {
-  return (
-    <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-2 px-4 py-20 text-center">
-      <p className="text-sm font-medium">{titulo}</p>
-      <p className="text-sm text-muted-foreground">Em breve.</p>
     </div>
   );
 }

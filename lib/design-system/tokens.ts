@@ -3,7 +3,7 @@
 export const brand = {
   name: "Hora Útil 360",
   tagline: "Operador do Posto",
-  description: "Portal do operador do posto — abastecimento, notas e suporte Hora Útil 360.",
+  description: "Portal do operador do posto — abastecimento, notas e suporte via Crisp.",
 } as const;
 
 export const colors = {

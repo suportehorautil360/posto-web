@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
+import { Crisp } from "@/components/Crisp";
 import { SessionProvider } from "@/components/providers/session-provider";
 import { brand } from "@/lib/design-system";
 
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
       <body className="min-h-full">
+        <Crisp />
         <SessionProvider>{children}</SessionProvider>
       </body>
     </html>
