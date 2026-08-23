@@ -9,7 +9,7 @@ describe("resolveApiUrl", () => {
 
   it("na Vercel usa /api (proxy same-origin)", () => {
     vi.stubEnv("VERCEL", "1");
-    vi.stubEnv("NEXT_PUBLIC_API_URL", "back-liart-psi.vercel.app");
+    vi.stubEnv("NEXT_PUBLIC_API_URL", "back-pl92.onrender.com");
     expect(resolveApiUrl()).toBe("/api");
   });
 
